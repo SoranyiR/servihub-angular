@@ -1,0 +1,89 @@
+<section class="page-hero">
+  <div class="container">
+    <h1>Crear Servicio</h1>
+    <p>Añade un nuevo servicio a nuestro catálogo digital.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="form-wrapper">
+      <form (ngSubmit)="crearServicio()">
+        <div class="form-group">
+          <label for="nombre">Nombre del servicio *</label>
+          <input
+            id="nombre"
+            name="nombre"
+            type="text"
+            class="form-control"
+            placeholder="Ej: Desarrollo Web Avanzado"
+            [(ngModel)]="formulario.nombre"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="imagen">URL de la imagen *</label>
+          <input
+            id="imagen"
+            name="imagen"
+            type="text"
+            class="form-control"
+            placeholder="https://images.unsplash.com/..."
+            [(ngModel)]="formulario.imagen"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="categoria">Categoría *</label>
+          <select
+            id="categoria"
+            name="categoria"
+            class="form-control"
+            [(ngModel)]="formulario.categoria"
+          >
+            <option value="">Selecciona una categoría</option>
+            <option value="Tecnología">Tecnología</option>
+            <option value="Educativo">Educativo</option>
+            <option value="Turístico">Turístico</option>
+            <option value="Comercial">Comercial</option>
+            <option value="General">General</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="descripcion">Descripción breve *</label>
+          <textarea
+            id="descripcion"
+            name="descripcion"
+            class="form-control"
+            placeholder="Describe el servicio de forma breve..."
+            [(ngModel)]="formulario.descripcion"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="descripcionCompleta">Descripción completa</label>
+          <textarea
+            id="descripcionCompleta"
+            name="descripcionCompleta"
+            class="form-control"
+            placeholder="Agrega una descripción más detallada..."
+            [(ngModel)]="formulario.descripcionCompleta"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Crear Servicio
+        </button>
+      </form>
+
+      <div *ngIf="mensajeError" class="message-box message-error">
+        {{ mensajeError }}
+      </div>
+
+      <div *ngIf="mensajeExito" class="message-box message-success">
+        {{ mensajeExito }}
+      </div>
+    </div>
+  </div>
+</section>

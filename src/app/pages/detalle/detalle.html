@@ -1,0 +1,57 @@
+<section class="page-hero">
+  <div class="container">
+    <h1>Detalle del Servicio</h1>
+    <p>Consulta toda la información del servicio seleccionado.</p>
+  </div>
+</section>
+
+<section class="section section-compact">
+  <div class="container">
+    <a routerLink="/servicios" class="back-link">← Volver a servicios</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <article class="detail-wrapper detail-grid" *ngIf="servicio; else sinServicio">
+      <div class="detail-media">
+        <img [src]="servicio.imagen" [alt]="servicio.nombre">
+      </div>
+
+      <div class="detail-content">
+        <span class="service-tag">{{ servicio.categoria }}</span>
+        <h2>{{ servicio.nombre }}</h2>
+        <p class="detail-summary">{{ servicio.descripcion }}</p>
+
+        <h3>Descripción completa</h3>
+        <p class="detail-description">{{ servicio.descripcionCompleta }}</p>
+
+        <div class="card-actions detail-actions">
+          <button class="btn btn-outline" (click)="toggleFavorito()">
+            {{ esFavorito(servicio.id) ? 'Quitar de favoritos' : 'Agregar a favoritos' }}
+          </button>
+
+          <a class="btn btn-primary" routerLink="/contacto">
+            Contactar
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <ng-template #sinServicio>
+      <div class="empty-state">
+        <h3>Servicio no disponible</h3>
+        <p>El servicio solicitado no existe o fue eliminado.</p>
+        <br>
+        <a routerLink="/servicios" class="btn btn-primary">Volver al catálogo</a>
+      </div>
+    </ng-template>
+  </div>
+</section>
+
+<div class="toast-container" *ngIf="mostrarToast">
+  <div class="toast" [ngClass]="tipoToast === 'success' ? 'toast-success' : 'toast-info'">
+    <strong>{{ mensajeToast }}</strong>
+    <p>{{ subtituloToast }}</p>
+  </div>
+</div>

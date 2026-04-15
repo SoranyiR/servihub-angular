@@ -1,0 +1,68 @@
+<section class="page-hero">
+  <div class="container">
+    <h1>Contacto</h1>
+    <p>
+      ¿Tienes alguna pregunta? Estamos aquí para ayudarte. Envíanos un mensaje
+      y te responderemos lo antes posible.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="form-wrapper" *ngIf="!enviado; else mensajeExito">
+      <form (ngSubmit)="enviarFormulario()">
+        <div class="form-group">
+          <label for="nombre">Nombre *</label>
+          <input
+            id="nombre"
+            name="nombre"
+            type="text"
+            class="form-control"
+            placeholder="Tu nombre completo"
+            [(ngModel)]="formulario.nombre"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="correo">Correo electrónico *</label>
+          <input
+            id="correo"
+            name="correo"
+            type="email"
+            class="form-control"
+            placeholder="tu@email.com"
+            [(ngModel)]="formulario.correo"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje">Mensaje *</label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            class="form-control"
+            placeholder="Escribe tu mensaje aquí..."
+            [(ngModel)]="formulario.mensaje"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Enviar Mensaje
+        </button>
+      </form>
+
+      <div *ngIf="mensajeError" class="message-box message-error">
+        {{ mensajeError }}
+      </div>
+    </div>
+
+    <ng-template #mensajeExito>
+      <div class="success-card">
+        <div class="success-icon">✓</div>
+        <h3>¡Mensaje Enviado!</h3>
+        <p>Gracias por contactarnos. Te responderemos pronto.</p>
+      </div>
+    </ng-template>
+  </div>
+</section>

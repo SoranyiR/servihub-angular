@@ -1,0 +1,80 @@
+<section class="page-hero">
+  <div class="container">
+    <h1>Servicios</h1>
+    <p>
+      Explora nuestro catálogo digital y encuentra la opción que mejor se adapta a tus necesidades.
+    </p>
+  </div>
+</section>
+
+<section class="section section-compact">
+  <div class="container page-intro">
+    <div class="intro-media">
+      <img
+        src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80"
+        alt="Introducción a los servicios de ServiHub"
+      >
+    </div>
+
+    <div class="intro-copy">
+      <h2>Introducción</h2>
+      <p>
+        En ServiHub puedes descubrir servicios digitales, educativos, turísticos y comerciales
+        desde una sola plataforma. Nuestro catálogo está diseñado para ofrecer una navegación clara,
+        acceso rápido al detalle de cada servicio y herramientas de interacción como favoritos y contacto.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header section-header-left">
+      <h2>Ofrecemos</h2>
+      <p>
+        Desarrollo web, diseño de apps, marketing digital, experiencias tecnológicas,
+        capacitación y soluciones comerciales adaptadas a distintos perfiles de usuario.
+      </p>
+    </div>
+
+    <div class="cards-grid" *ngIf="servicios.length > 0; else sinServicios">
+      <article class="service-card" *ngFor="let servicio of servicios">
+        <img [src]="servicio.imagen" [alt]="servicio.nombre">
+
+        <div class="service-card-body">
+          <span class="service-tag">{{ servicio.categoria }}</span>
+          <h3>{{ servicio.nombre }}</h3>
+          <p>{{ servicio.descripcion }}</p>
+
+          <div class="card-actions">
+            <a class="btn btn-primary" [routerLink]="['/detalle', servicio.id]">
+              Ver más
+            </a>
+
+            <button class="btn btn-outline" (click)="toggleFavorito(servicio.id)">
+              {{ esFavorito(servicio.id) ? 'Quitar favorito' : 'Agregar a favoritos' }}
+            </button>
+
+            <button class="btn btn-danger" (click)="eliminarServicio(servicio.id)">
+              Eliminar
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <ng-template #sinServicios>
+      <div class="empty-state">
+        <h3>No hay servicios disponibles</h3>
+        <p>Aún no existen servicios para mostrar.</p>
+      </div>
+    </ng-template>
+  </div>
+</section>
+
+<div class="toast-container" *ngIf="mostrarToast">
+  <div class="toast" [ngClass]="tipoToast === 'success' ? 'toast-success' : 'toast-info'">
+    <strong>{{ mensajeToast }}</strong>
+    <p>{{ subtituloToast }}</p>
+  </div>
+</div>
